@@ -243,14 +243,14 @@ export class ElementInternals implements globalThis.ElementInternals {
     const validity = validityMap.get(this);
     const validityChangesObj: Partial<ValidityState> = {};
     for (const key in validityChanges) {
+      if (key === "valid") {
+        continue;
+      }
       validityChangesObj[key] = validityChanges[key];
     }
-    if (Object.keys(validityChangesObj).length === 0) {
-      setValid(validity);
-    }
-    const check = { ...validity, ...validityChangesObj };
-    delete check.valid;
-    const { valid } = reconcileValidity(validity, check, this.form);
+    
+    setValid(validity);
+    const { valid } = reconcileValidity(validity, validityChangesObj, this.form);
 
     if (!valid && !validationMessage) {
       throw new DOMException(

@@ -299,6 +299,23 @@ describe('The ElementInternals polyfill', () => {
       expect(internals.validity.valid).to.be.true;
     });
 
+    it('will clear omitted validity flags on subsequent setValidity calls', () => {
+      internals.setValidity({
+        valueMissing: true
+      }, 'This field is required');
+
+      expect(internals.validity.valueMissing).to.be.true;
+      expect(internals.validity.valid).to.be.false;
+
+      internals.setValidity({
+        customError: false
+      });
+
+      expect(internals.validity.valueMissing).to.be.false;
+      expect(internals.validity.customError).to.be.false;
+      expect(internals.validity.valid).to.be.true;
+    });
+
     it('will throw if setValidity is called with a flag and no validation message', () => {
       expect(() => {
         internals.setValidity({
